@@ -14,7 +14,7 @@
         themeToggle.setAttribute('aria-pressed', String(isDark));
         themeToggle.setAttribute('aria-label', isDark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن');
         const icon = themeToggle.querySelector('.theme-icon');
-        if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+        if (icon) icon.textContent = isDark ? '☀' : '🌙';
       }
       try { localStorage.setItem('preferred-theme', theme); } catch (error) { /* Storage is optional. */ }
     }
@@ -53,7 +53,7 @@
       const actions = document.createElement('div');
       actions.className = 'site-actions';
       actions.id = 'site-actions';
-      actions.setAttribute('aria-label', 'حفظ ومشاركة السيرة الذاتية');
+      actions.setAttribute('aria-label', 'حفظ السيرة الذاتية والتواصل');
 
       const pdfButton = document.createElement('button');
       pdfButton.className = 'button button-secondary action-button';
@@ -63,9 +63,8 @@
       pdfButton.addEventListener('click', () => window.print());
       actions.append(pdfButton);
 
-      const pageUrl = () => window.location.href.split('#')[0];
-      const encodedUrl = encodeURIComponent(pageUrl());
-      const addShareLink = (label, href) => {
+      // ===== contact dyali nichan, machi share =====
+      const addContactLink = (label, href) => {
         const link = document.createElement('a');
         link.className = 'button button-secondary action-button';
         link.href = href;
@@ -74,35 +73,11 @@
         link.textContent = label;
         actions.append(link);
       };
-      addShareLink('Facebook', `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`);
-      addShareLink('WhatsApp', `https://wa.me/?text=${encodedUrl}`);
-      addShareLink('X', `https://twitter.com/intent/tweet?url=${encodedUrl}`);
 
-      const instagramButton = document.createElement('button');
-      instagramButton.className = 'button button-secondary action-button';
-      instagramButton.type = 'button';
-      instagramButton.textContent = 'Instagram / نسخ الرابط';
-      instagramButton.title = 'انسخ رابط الموقع لمشاركته على Instagram';
-      instagramButton.addEventListener('click', async () => {
-        let copied = false;
-        try {
-          await navigator.clipboard.writeText(pageUrl());
-          copied = true;
-        } catch (error) {
-          const input = document.createElement('textarea');
-          input.value = pageUrl();
-          input.setAttribute('readonly', '');
-          input.style.position = 'fixed';
-          input.style.opacity = '0';
-          document.body.append(input);
-          input.select();
-          copied = document.execCommand('copy');
-          input.remove();
-        }
-        instagramButton.textContent = copied ? 'تم نسخ الرابط ✓' : 'تعذر نسخ الرابط';
-        window.setTimeout(() => { instagramButton.textContent = 'Instagram / نسخ الرابط'; }, 2500);
-      });
-      actions.append(instagramButton);
+      addContactLink('Facebook', 'https://www.facebook.com/khalid.ait.sahall');
+      addContactLink('Instagram', 'https://www.instagram.com/khalid_aitsahal');
+      addContactLink('x', 'https://www.x.com');
+
       contactSection.append(actions);
     }
 
