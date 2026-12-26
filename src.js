@@ -76,7 +76,7 @@
 
       addContactLink('Facebook', 'https://www.facebook.com/khalid.ait.sahall');
       addContactLink('Instagram', 'https://www.instagram.com/khalid_aitsahal');
-      addContactLink('x', 'https://www.x.com');
+      addContactLink('x', 'https://x.com/Khalid_AS2026');
 
       contactSection.append(actions);
     }
