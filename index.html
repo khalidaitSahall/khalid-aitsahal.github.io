@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="السيرة المهنية لخالد أيت ساهل، نجار ألمنيوم وخشب بخبرة 11 سنة.">
   <meta name="theme-color" content="#0866ff">
-  
   <meta name="google-site-verification" content="LPmyd0TgG3lIRaN2RH04PhGZRhZIEUfmOtvc8EFMbZM">
   <title>Khalid Ait Sahal | CV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -161,26 +160,109 @@
   <script src="src.js"></script>
 
   <style>
+  #cv-print { display: none; }
+
   @media print {
-    .hero,
-    .content-section,
-    .contact-section {
-      break-after: auto !important;
-      page-break-after: auto !important;
+    @page { size: A4; margin: 10mm; }
+
+    .site-header, main, .site-footer { display: none !important; }
+
+    body { background: #fff !important; zoom: 1 !important; }
+
+    #cv-print {
+      display: block !important;
+      font-family: "Cairo", sans-serif;
+      font-size: 11pt;
+      line-height: 1.5;
+      color: #111;
     }
+
+    #cv-print h1 { font-size: 22pt; margin: 0; line-height: 1.3; }
+    #cv-print h2 {
+      font-size: 13pt; margin: 14px 0 5px;
+      color: #0866ff; border-bottom: 1px solid #ccc; padding-bottom: 3px;
+    }
+    #cv-print p, #cv-print li { font-size: 11pt; margin: 2px 0; }
+    #cv-print ul { margin: 2px 0; padding-inline-start: 18px; }
+
+    .cv-head { display: flex; gap: 16px; align-items: center; }
+    .cv-head img {
+      width: 32mm; height: 38mm; object-fit: cover;
+      border: 1px solid #bbb; border-radius: 6px;
+    }
+    .cv-job { color: #0866ff; font-weight: 800; font-size: 13pt; margin: 2px 0; }
+    .cv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
   }
   </style>
 
   <script>
   function savePDF() {
-    document.body.style.zoom = "0.55";
+    const lang = document.documentElement.lang || 'ar';
+    const t = translations[lang] || translations.ar;
 
-    window.addEventListener("afterprint", function restore() {
-      document.body.style.zoom = "";
-      window.removeEventListener("afterprint", restore);
-    });
+    let cv = document.getElementById('cv-print');
+    if (!cv) {
+      cv = document.createElement('div');
+      cv.id = 'cv-print';
+      document.body.appendChild(cv);
+    }
 
-    setTimeout(() => window.print(), 100);
+    cv.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    cv.innerHTML = `
+      <div class="cv-head">
+        <img src="K (9).jpg" alt="">
+        <div>
+          <h1>${t.name}</h1>
+          <p class="cv-job">${t.jobTitle}</p>
+          <p>${t.intro}</p>
+          <p><strong>${t.availabilityTitle}:</strong> ${t.availabilityText}</p>
+          <p><strong>${t.licenseTitle}:</strong> ${t.licenseText}</p>
+        </div>
+      </div>
+
+      <h2>${t.sectionExperienceTitle}</h2>
+      <p><strong>${t.jobTitle1}</strong> — ${t.jobMeta1}</p>
+      <ul>
+        <li>${t.jobTask1A}</li>
+        <li>${t.jobTask1B}</li>
+        <li>${t.jobTask1C}</li>
+      </ul>
+
+      <div class="cv-grid">
+        <div>
+          <h2>${t.sectionSkillsTitle}</h2>
+          <ul>
+            <li>${t.skill1}</li>
+            <li>${t.skill2}</li>
+            <li>${t.skill3}</li>
+            <li>${t.skill4}</li>
+            <li>${t.skill5}</li>
+            <li>${t.skill6}</li>
+          </ul>
+        </div>
+        <div>
+          <h2>${t.sectionEducationTitle}</h2>
+          <p><strong>2015 — ${t.educationTitle}</strong></p>
+          <p>${t.educationPlace}</p>
+          <p>${t.educationLevel}</p>
+
+          <h2>${t.sectionLanguagesTitle}</h2>
+          <ul>
+            <li>${t.langArabic}</li>
+            <li>${t.langAmazigh}</li>
+            <li>${t.langEnglish}</li>
+            <li>${t.langFrench}</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>${t.navContact}</h2>
+      <p>Facebook: facebook.com/khalid.ait.sahall</p>
+      <p>Instagram: instagram.com/khalid_aitsahal</p>
+    `;
+
+    document.body.style.zoom = "";
+    setTimeout(() => window.print(), 150);
   }
   </script>
 </body>
