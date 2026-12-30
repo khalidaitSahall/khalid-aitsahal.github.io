@@ -158,5 +158,29 @@
     applyLanguage(language);
   </script>
   <script src="src.js"></script>
+
+  <style>
+  @media print {
+    .hero,
+    .content-section,
+    .contact-section {
+      break-after: auto !important;
+      page-break-after: auto !important;
+    }
+  }
+  </style>
+
+  <script>
+  function savePDF() {
+    document.body.style.zoom = "0.72";
+
+    window.addEventListener("afterprint", function restore() {
+      document.body.style.zoom = "";
+      window.removeEventListener("afterprint", restore);
+    });
+
+    setTimeout(() => window.print(), 100);
+  }
+  </script>
 </body>
 </html>
